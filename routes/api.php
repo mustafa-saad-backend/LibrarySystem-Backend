@@ -10,7 +10,9 @@ Route::get('/user', function (Request $request) {
 
 
 Route::post('Register', [AuthController::class, 'Register']);
-Route::post('Login', [AuthController::class, 'Login']);
+Route::post('Login', [AuthController::class, 'Login'])->middleware('throttle:5,1');
+
+
 Route::post('Logout', [AuthController::class, 'Logout'])->middleware('auth:sanctum');
 
 

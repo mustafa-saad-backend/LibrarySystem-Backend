@@ -25,6 +25,6 @@ class SendReturnRemindersCommand extends Command
      */
     public function handle()
     {
-        //
+        
     }
 }

@@ -13,51 +13,68 @@ use Illuminate\Support\Facades\Auth;
 class AuthController extends Controller
 {
 
-    public function Register(RegisterRequest $request){
+    public function Register(RegisterRequest $request)
+    {
 
         $user = User::create($request->validated());
-         $token = $user->createToken('auth_Token')->plainTextToken;
-        return response()->json(['message'=>'User Registered succefully', 'user' => new UserResource($user), 'token'=>$token], 201);
-}
+        $token = $user->createToken('auth_Token')->plainTextToken;
 
-
-  public function login(LoginRequest $request)
-{
-    $loginInput = $request->input('login');
-    $fieldType = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'phone';
-
-
-    $credentials = [
-        $fieldType => $loginInput,
-        'password' => $request->input('password'),
-    ];
-
-    if (!Auth::attempt($credentials)) {
         return response()->json([
-            'message' => 'invalid email or password' // Invalid credentials
-        ], 401);
+            'message' => __('app.registered_successfully'),
+            'user' => new UserResource($user),
+            'token' => $token
+        ], 201);
     }
 
-    $user = Auth::user();
-    $token = $user->createToken('auth_Token')->plainTextToken;
 
-    return response()->json([
-        'message' => 'User Login successfully',
-        'user' => new UserResource($user),
-        'Token' => $token
-    ], 200);
-}
+    public function login(LoginRequest $request)
+    {
+        $loginInput = $request->input('login');
+        $fieldType = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'phone';
+
+
+        $credentials = [
+            $fieldType => $loginInput,
+            'password' => $request->input('password'),
+        ];
+
+        if (!Auth::attempt($credentials)) {
+            return response()->json([
+                'message' => __('auth.failed') // Invalid credentials
+            ], 401);
+        }
+
+        $user = Auth::user();
+
+        if(!$user->is_active){
+            return response()->json([
+                'message' => __('app.account_disabled')
+                ], 403);
+        }
+
+        /** @var \App\Models\User $user */
+        $token = $user->createToken('auth_Token')->plainTextToken;
+
+        return response()->json([
+            'message' => __('app.logged_in_successfully'),
+            'user' => new UserResource($user),
+            'token' => $token
+        ], 200);
+    }
 
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
         return response()->json([
-            'message' => 'logout Successful'
+            'message' => __('app.logged_out_successfully')
         ]);
     }
 
 
-
-
-
+    public function me(Request $request)
+    {
+        return response()->json([
+            'data' => new UserResource($request->user())
+        ]);
+    }
 }
