@@ -25,7 +25,7 @@ return new class extends Migration
             $table->decimal('price',10,2)->default(0);
             $table->unsignedInteger('quantity')->default(0);
 
-            $table->string('image');
+            $table->string('image')->nullable();
 
             $table->index('title');
             $table->index('author');

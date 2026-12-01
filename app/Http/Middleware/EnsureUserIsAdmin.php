@@ -15,10 +15,12 @@ class EnsureUserIsAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(! $request -> user() || ! $request->user()->isAdmin()){
-            return response()->json([
-                'message' => __('app.forbidden')
-            ],403);
+       if (! $request->user() || ! $request->user()->isAdmin()) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json(['message' => __('app.forbidden')], 403);
+            }
+
+            abort(403, __('app.forbidden'));
         }
         return $next($request);
     }

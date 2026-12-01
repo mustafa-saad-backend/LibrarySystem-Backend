@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Services;
+
+use App\Exceptions\BookNotAvailableException;
+use App\Models\Book;
+use App\Models\Order;
+use App\Models\User;
+use App\Notifications\NewOrderNotification;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
+
+class OrderService
+{
+    public function calculateTotal(iterable $books): float
+    {
+        $total = 0;
+
+        foreach ($books as $book) {
+            $total += (float) $book->price;
+        }
+
+        return $total;
+    }
+
+    public function createOrder(User $customer, array $data): Order
+    {
+        $order = DB::transaction(function () use ($customer, $data) {
+            $bookId = collect($data['books'])->pluck('book_id');
+            $books = Book::whereIn('id', $bookId)->get()->keyBy('id');
+
+            $order = $customer->orders()->create([
+                'status' => Order::STATUS_PENDING,
+                'payment_status' => Order::PAYMENT_UNPAID,
+                'location' => $data['location'],
+                'payment_info' => $data['payment_info'],
+                'total_price' => $this->calculateTotal($books),
+            ]);
+
+            foreach ($data['books'] as $row) {
+                $book = $books[$row['book_id']];
+
+                $order->items()->create([
+                    'book_id' => $book->id,
+                    'book_title' => $book->title,
+                    'price' => $book->price,
+                    'return_date' => $row['return_date'],
+                ]);
+            }
+
+            return $order;
+        });
+
+        $admin = User::where('role',User::ROLE_ADMIN)->get();
+        Notification::send($admin,new NewOrderNotification($order));
+
+        return $order ;
+    }
+
+    public function markAsSent(Order $order) : void{
+        DB::transaction(function () use ($order) {
+            $items = $order->items()->with('book')->lockForUpdate()->get();
+
+            foreach($items as $item){
+                if(! $item->book || $item->book->quantity < 1 ){
+                    throw new BookNotAvailableException($item ->book_title);
+                }
+            }
+
+            foreach($items as $item){
+                $item->book->decrement('quantity') ;
+            }
+
+            $order->update(['status' => Order::STATUS_SENT]);
+        });
+    }
+}
