@@ -12,7 +12,7 @@ class StoreBookRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,14 @@ class StoreBookRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+
+            'category_id' => ['required', 'exists:categories,id'],
+            'title' => ['required','unique:books,title', 'string', 'max:20'],
+            'author' => ['required', 'string', 'max:20'],
+            'description' => ['nullable', 'string'],
+            'price'=>['required','integer'],
+            'quantity'=>['required','Integer'],
+            'image' => ['nullable', 'string'],
         ];
     }
 }

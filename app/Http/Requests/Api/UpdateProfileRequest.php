@@ -12,7 +12,7 @@ class UpdateProfileRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,11 @@ class UpdateProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => ['sometimes','string', 'max:255'],
+             'phone' => ['sometimes','string','min:8','max:20','unique:users,phone'],
+             'email' => ['sometimes','unique:users,email', 'string', 'min:10', 'max:255'],
+             'password' => ['sometimes', 'string','min:8','confirmed'],
+          
         ];
     }
 }

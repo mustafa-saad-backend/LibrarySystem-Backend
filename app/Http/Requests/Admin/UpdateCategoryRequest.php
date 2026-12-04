@@ -12,7 +12,7 @@ class UpdateCategoryRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,9 @@ class UpdateCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+              'name_ar' => ['sometimes', 'string', 'max:100','unique:categories,name_ar'],
+            'name_en' => ['sometimes', 'string', 'max:100','unique:categories,name_en'],
+            'description' => ['nullable', 'string']
         ];
     }
 }

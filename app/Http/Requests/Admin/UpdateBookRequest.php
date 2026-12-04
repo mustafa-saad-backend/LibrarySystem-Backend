@@ -12,7 +12,7 @@ class UpdateBookRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,13 @@ class UpdateBookRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'category_id' => ['sometimes', 'exists:categories,id'],
+            'title' => ['sometimes','unique:books,title', 'string', 'max:100'],
+            'author' => ['sometimes', 'string', 'max:100'],
+            'description' => ['nullable', 'string'],
+            'price'=>['sometimes','integer'],
+            'quantity'=>['sometimes','Integer'],
+            'image' => ['nullable', 'string'],
         ];
     }
 }
