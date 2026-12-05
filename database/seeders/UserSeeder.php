@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
                 'email' => 'admin@library.test',
                 'password' => 'password',
                 'role' => User::ROLE_ADMIN,
-                'locale' => 'ar',
+                'locale' => 'en',
             ]
         );
         User::updateOrCreate(

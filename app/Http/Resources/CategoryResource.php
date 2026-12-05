@@ -16,10 +16,10 @@ class CategoryResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'name'=> $this->name,
+            'name_en'=> $this->name_en,
             'name_ar' => $this->name_ar,
             'description' => $this->description,
-            'books_count' => $this->books()->count(),
+            'books_count' => $this->whenCounted('books'),
         ];
     }
 }

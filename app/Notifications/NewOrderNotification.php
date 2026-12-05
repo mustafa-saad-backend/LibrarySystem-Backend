@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Models\Order;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -14,9 +15,9 @@ class NewOrderNotification extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct(public Order $order)
     {
-        //
+
     }
 
     /**
@@ -26,19 +27,19 @@ class NewOrderNotification extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['database'];
     }
 
     /**
      * Get the mail representation of the notification.
      */
-    public function toMail(object $notifiable): MailMessage
-    {
-        return (new MailMessage)
-            ->line('The introduction to the notification.')
-            ->action('Notification Action', url('/'))
-            ->line('Thank you for using our application!');
-    }
+    // public function toMail(object $notifiable): MailMessage
+    // {
+    //     return (new MailMessage)
+    //         ->line('The introduction to the notification.')
+    //         ->action('Notification Action', url('/'))
+    //         ->line('Thank you for using our application!');
+    // }
 
     /**
      * Get the array representation of the notification.
@@ -48,7 +49,14 @@ class NewOrderNotification extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            //
+            'type' => 'new_order',
+            'order_id' => $this->order->id,
+            'customer_name' => $this->order->user->name,
+            'total_price' => $this->order->total_price,
+            'message' => __('app.notification_new_order', [
+                'name' => $this->order->user->name,
+                'id' => $this->order->id,
+            ]),
         ];
     }
 }

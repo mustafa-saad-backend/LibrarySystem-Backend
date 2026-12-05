@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Auth;
+namespace App\Http\Requests\Api;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -27,7 +27,8 @@ class RegisterRequest extends FormRequest
              'name' => ['required','string', 'max:255'],
              'phone' => ['required','string','min:8','max:20','unique:users,phone'],
              'email' => ['required','unique:users,email', 'string', 'min:10', 'max:255'],
-             'password' => ['required', 'string','min:8','confirmed']
+             'password' => ['required', 'string','min:8','confirmed'],
+             'locale' => ['nullable','string','in:en,ar']
         ];
     }
 }

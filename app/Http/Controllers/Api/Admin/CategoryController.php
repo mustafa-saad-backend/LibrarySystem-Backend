@@ -12,21 +12,26 @@ use Illuminate\Support\Facades\Auth;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-   public function index()
-{
-    $categories = Category::all();
-         return response()->json([
-            'message' => __('app.all_categories'),
-            'category'=>CategoryResource::collection($categories)
-        ], 201);
-}
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    public function index()
+    {
+        $categories = Category::withCount('books')
+            ->paginate(15);
+
+        return response()->json([
+            'message' => __('app.all_categories'),
+            'category' => CategoryResource::collection($categories)
+        ], 201);
+
+
+        // $categories = Category::all();
+        //      return response()->json([
+        //         'message' => __('app.all_categories'),
+        //         'category'=>CategoryResource::collection($categories)
+        //     ], 201);
+    }
+
+
     public function store(StoreCategoryRequest $request)
     {
         $category = Category::create($request->validated());
@@ -36,43 +41,42 @@ class CategoryController extends Controller
         ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
 
-   public function show(int $id)
-{
-    $category=Category::findOrFail($id);
-    return response()->json([
-        'message' => __('app.catergory_show'),
-        'category'=>new CategoryResource($category)
-        ], 200);
-
-}
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateCategoryRequest $request, string $id)
+    public function show(Category $category)
     {
-        $category = Category::findOrFail($id);
-        $category->update($request->validated());
+
         return response()->json([
-       'message' => __('app.category_updated'),
-        'category'=>new CategoryResource($category)
+            'message' => __('app.catergory_show'),
+            'category' => new CategoryResource($category->loadCount('books')->load('books'))
         ], 200);
     }
 
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function update(UpdateCategoryRequest $request, Category $category)
     {
-        $category = Category::findOrFail($id);
+
+        $category->update($request->validated());
+        return response()->json([
+            'message' => __('app.category_updated'),
+            'category' => new CategoryResource($category)
+        ], 200);
+    }
+
+
+
+    public function destroy(Category $category)
+    {
+        $this->authorize('delete', $category);
+
+        if (!$category->canBeDelete()) {
+            return response()->json([
+                'message' => __('app.category_has_books')
+            ], 422);
+        }
+
         $category->delete();
         return response()->json([
-       'message' => __('app.category_deleted')], 200);
-
-}
+            'message' => __('app.category_deleted')
+        ], 200);
+    }
 }

@@ -20,11 +20,16 @@ class BookResource extends JsonResource
         'title'=>$this->title,
         'author'=>$this->author,
         'description'=>$this->description,
-        'price'=>$this->price,
+        'price'=> (float) $this->price,
         'quantity'=>$this->quantity,
         'image'=>$this->image,
-        'category_id'=>$this->category_id,
-        'category_name'=>$this->category->name,
+        'category' => $this->whenLoaded('category', fn() => [
+            'id' => $this->category->id,
+            'name' => $this->category->name
+        ]),
+
+        // 'category_id'=>$this->category_id,
+        // 'category_name'=>$this->category->name,
 
 
 
