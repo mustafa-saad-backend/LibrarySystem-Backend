@@ -19,9 +19,7 @@ class UserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'phone' => $this->phone,
-            'role' => $this->role,
-            'loacle' => $this->locale,
-            'is_active' => (bool) $this->is_active,
+            'locale' => $this->locale,
             'created_at' => $this->created_at->toDateTimeString(),
 
         ];

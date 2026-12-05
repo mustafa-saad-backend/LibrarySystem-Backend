@@ -99,6 +99,7 @@ return [
     'category_created' => 'Category created successfully.',
     'category_updated' => 'Category updated successfully.',
     'category_deleted' => 'Category deleted successfully.',
+    'catergory_show'    => 'Category founded successfully',
     'category_has_books' => 'This category cannot be deleted because it has books.',
 
     /*

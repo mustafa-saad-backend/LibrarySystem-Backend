@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Order;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdatePaymentStatusRequest extends FormRequest
 {
@@ -12,7 +14,7 @@ class UpdatePaymentStatusRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user()->can('update', $this->route('order'));;
     }
 
     /**
@@ -23,7 +25,7 @@ class UpdatePaymentStatusRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'payment_status' => ['required',Rule::in(Order::PAYMENT_UNPAID, Order::PAYMENT_PAID)]
         ];
     }
 }

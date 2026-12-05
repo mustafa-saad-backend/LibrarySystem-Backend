@@ -14,6 +14,13 @@ class OrderItemResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'book_id' => $this->book_id,
+            'book_title' => $this->book_title,
+            'price' => (float) $this->price,
+            'return_date' => $this->return_date->toDateString(),
+            'days_left' => $this->daysLeft(),
+        ];
     }
 }
