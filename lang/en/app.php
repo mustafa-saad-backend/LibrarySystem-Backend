@@ -33,6 +33,7 @@ return [
     'logged_out_successfully' => 'Logged out successfully.',
     'account_disabled' => 'This account is disabled, please contact the library.',
     'profile_updated' => 'Profile updated successfully.',
+    'language_updated' => 'Language updated successfully',
 
     /*
     |--------------------------------------------------------------------------
@@ -206,7 +207,7 @@ return [
     'notification_new_order_title' => 'New Borrow Request',
     'notification_order_status_title' => 'Order Status Updated',
     'notification_return_reminder_title' => 'Book Return Reminder',
-    
+
 
     /*
     |--------------------------------------------------------------------------

@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController as ApiOrderController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\LanguageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -44,6 +45,9 @@ Route::post('Login', [AuthController::class, 'Login'])->middleware('throttle:5,1
         Route::get('profile/{user}',[ ProfileController::class,'show']);
 
         Route::post('save-fcm-token', [AuthController::class, 'saveFcmToken']);
+
+        Route::post('language', [LanguageController::class, 'updateApiLocale']);
+
 
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {

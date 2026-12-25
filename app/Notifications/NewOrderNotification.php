@@ -22,7 +22,7 @@ class NewOrderNotification extends Notification
 
    public function toArray(object $notifiable): array
 {
-    $locale = $notifiable->local ?? 'en'; // يأخذ لغة الأدمن المستلم للإشعار
+    $locale = $notifiable->locale ?? 'en'; // يأخذ لغة الأدمن المستلم للإشعار
 
     $title = __('app.notification_new_order_title', [], $locale);
     $message = __('app.notification_new_order', [

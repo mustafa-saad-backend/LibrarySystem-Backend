@@ -22,7 +22,7 @@ class ReturnReminderNotification extends Notification
 
    public function toArray(object $notifiable): array
 {
-    $locale = $notifiable->local ?? 'en'; // يأخذ لغة المستعير تلقائياً
+    $locale = $notifiable->locale ?? 'en'; // يأخذ لغة المستعير تلقائياً
 
     $title = __('app.notification_return_reminder_title', [], $locale);
     $message = __('app.notification_return_reminder', [
