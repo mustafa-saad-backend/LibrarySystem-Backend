@@ -20,6 +20,7 @@ return new class extends Migration
             $table->enum('role',['admin','customer'])->default('customer')->index();
             $table->enum('locale',['en','ar'])->default('en');
             $table->boolean('is_active')->default(true);
+            $table->string('fcm_token')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

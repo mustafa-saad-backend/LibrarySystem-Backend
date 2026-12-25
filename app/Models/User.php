@@ -33,6 +33,7 @@ class User extends Authenticatable
         'role',
         'locale',
         'is_active',
+        'fcm_token'
     ];
 
     /**

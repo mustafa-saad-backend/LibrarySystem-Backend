@@ -5,34 +5,28 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\LoginRequest;
 use App\Http\Requests\Api\RegisterRequest;
-use App\Http\Requests\Auth\LoginRequest as AuthLoginRequest;
+use App\Http\Requests\Api\VerifyOtpRequest;
 use App\Http\Resources\UserResource;
-use App\Models\User;
+use App\Services\AuthServices;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-
-    public function Register(RegisterRequest $request)
+    public function Register(RegisterRequest $request, AuthServices $authService)
     {
-
-        $user = User::create($request->validated());
-        $token = $user->createToken('auth_Token')->plainTextToken;
+        $result = $authService->register($request->validated());
 
         return response()->json([
-            'message' => __('app.registered_successfully'),
-            'user' => new UserResource($user),
-            'token' => $token
-        ], 201);
+            'message' =>__('app.otp_sent'),
+            'email'   => $result['email'],
+        ], 200);
     }
-
 
     public function login(LoginRequest $request)
     {
         $loginInput = $request->input('login');
         $fieldType = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'phone';
-
 
         $credentials = [
             $fieldType => $loginInput,
@@ -41,25 +35,25 @@ class AuthController extends Controller
 
         if (!Auth::attempt($credentials)) {
             return response()->json([
-                'message' => __('auth.failed') // Invalid credentials
+                'message' =>__('auth.failed') // Invalid credentials
             ], 401);
         }
 
         $user = Auth::user();
 
-        if(!$user->is_active){
+        if (!$user->is_active) {
             return response()->json([
-                'message' => __('app.account_disabled')
-                ], 403);
+                'message' =>__('app.account_disabled')
+            ], 403);
         }
 
         /** @var \App\Models\User $user */
         $token = $user->createToken('auth_Token')->plainTextToken;
 
         return response()->json([
-            'message' => __('app.logged_in_successfully'),
-            'user' => new UserResource($user),
-            'token' => $token
+            'message' =>__('app.logged_in_successfully'),
+            'user'    => new UserResource($user),
+            'token'   => $token
         ], 200);
     }
 
@@ -71,11 +65,44 @@ class AuthController extends Controller
         ]);
     }
 
-
     public function me(Request $request)
     {
         return response()->json([
             'data' => new UserResource($request->user())
         ]);
+    }
+
+
+    
+    public function saveFcmToken(Request $request)
+{
+    $request->validate(['fcm_token' => 'required|string']);
+    $request->user()->update(['fcm_token' => $request->fcm_token]);
+    return response()->json(['message' => 'FCM token saved successfully']);
+}
+
+
+
+    public function verify(VerifyOtpRequest $request, AuthServices $authService)
+    {
+        try {
+            $data = $authService->verifyOtp(
+                $request->email,
+                $request->code
+            );
+
+            return response()->json([
+                'status'  => true,
+                'message' => __('app.registered_successfully'),
+                'user'    => new UserResource($data['user']),
+                'token'   => $data['token'],
+            ], 201);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => $e->getMessage(),
+            ], $e->getCode() ?: 400);
+        }
     }
 }

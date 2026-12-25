@@ -26,7 +26,7 @@ return new class extends Migration
             $table->unsignedInteger('quantity')->default(0);
 
             $table->string('image')->nullable();
-
+            $table->decimal('rating')->nullable();
             $table->index('title');
             $table->index('author');
 

@@ -202,6 +202,10 @@ return [
     'notification_new_order' => 'طلب استعارة جديد من :name (طلب رقم :id).',
     'notification_order_status' => 'تم تحديث حالة طلبك رقم :id إلى: :status.',
     'notification_return_reminder' => 'تذكير: بقي :days يوم لإرجاع كتاب ":title".',
+    'notification_new_order_title' => 'طلب استعارة جديد',
+    'notification_order_status_title' => 'تحديث حالة الطلب',
+    'notification_return_reminder_title' => 'تذكير بموعد إرجاع كتاب',
+   
 
     /*
     |--------------------------------------------------------------------------
@@ -214,4 +218,15 @@ return [
     'borrow_count' => 'عدد مرات الاستعارة',
     'total_value' => 'القيمة الإجمالية',
     'total_revenue' => 'إجمالي الإيرادات المدفوعة',
-];
+
+// OTP & Verification
+    'otp_sent' => 'تم إرسال رمز التحقق إلى بريدك الإلكتروني.',
+    'otp_invalid' => 'رمز التحقق غير صحيح.',
+    'otp_expired' => 'انتهت صلاحية رمز التحقق، يرجى المحاولة مرة أخرى.',
+    'registration_data_incomplete' => 'بيانات التسجيل غير مكتملة، يرجى التسجيل من جديد.',
+    'email_required' => 'يرجى إدخال البريد الإلكتروني.',
+    'email_invalid' => 'صيغة البريد الإلكتروني غير صحيحة.',
+    'code_required' => 'يرجى إدخال رمز التحقق.',
+    'code_size' => 'رمز التحقق يجب أن يتكون من 6 أرقام.',
+
+    ];

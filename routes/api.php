@@ -6,8 +6,12 @@ use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController
 use App\Http\Controllers\Api\Admin\OrderController;
 use App\Http\Controllers\Api\Admin\UserController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BookController as ApiBookController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\FavoriteController;
+use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController as ApiOrderController;
+use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,12 +21,30 @@ Route::get('/user', function (Request $request) {
 
 
 Route::post('Register', [AuthController::class, 'Register']);
+Route::post('verify', [AuthController::class, 'verify']);
+
 Route::post('Login', [AuthController::class, 'Login'])->middleware('throttle:5,1');
 
 
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('logout', [AuthController::class, 'logout']);
+  Route::middleware('auth:sanctum')->group(function () {
+    Route::post('Logout', [AuthController::class, 'logout']);
     Route::apiResource('orders', ApiOrderController::class)->only(['index', 'store', 'show']);
+
+
+    Route::apiResource('favorites', FavoriteController::class);
+
+
+     Route::get('notifications/{user}/all', [NotificationController::class, 'index']);
+     Route::post('notifications/{user}/{id}/read', [NotificationController::class, 'markAsRead']);
+     Route::post('notifications/{user}/readAll', [NotificationController::class, 'markAllAsRead']);
+
+
+        Route::apiResource('books', ApiBookController::class);
+        Route::post('profile/{user}/update',[ ProfileController::class,'update']);
+        Route::get('profile/{user}',[ ProfileController::class,'show']);
+
+        Route::post('save-fcm-token', [AuthController::class, 'saveFcmToken']);
+
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
 
@@ -39,4 +61,5 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::patch('orders/{order}/payment', [OrderController::class, 'updatePayment'])
             ->name('orders.payment');
     });
-});
+    }
+);

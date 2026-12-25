@@ -20,6 +20,7 @@ class Book extends Model
         'price',
         'quantity',
         'image',
+        'rating',
 
     ];
 

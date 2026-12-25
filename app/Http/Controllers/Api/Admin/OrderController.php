@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\UpdateOrderStatusRequest;
 use App\Http\Requests\Admin\UpdatePaymentStatusRequest;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
+use App\Notifications\OrderStatusChangedNotification;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
 
@@ -54,6 +55,8 @@ class OrderController extends Controller
             $order->update(['status' => Order::STATUS_RECEIVED]);
         }
 
+        $order->user->notify(new OrderStatusChangedNotification($order));
+
         return response()->json([
             'message' => __('app.order_status_updated'),
             'data' => new OrderResource($order->fresh()->load('user', 'items')),
@@ -62,6 +65,8 @@ class OrderController extends Controller
 
     public function updatePayment(UpdatePaymentStatusRequest $request , Order $order){
         $order-> update(['payment_status' => $request->input('payment_status')]);
+
+        $order->user->notify(new OrderStatusChangedNotification($order));
 
          return response()->json([
             'message' => __('app.payment_status_updated'),

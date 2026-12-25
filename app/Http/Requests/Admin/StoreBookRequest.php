@@ -32,6 +32,8 @@ class StoreBookRequest extends FormRequest
             'price'=>['required','numeric','min:0',''],
             'quantity'=>['required','Integer','min:0'],
             'image' => ['nullable', 'image','mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'rating' => ['nullable', 'numeric','min:0','max:5'],
+
         ];
     }
 }

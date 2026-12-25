@@ -203,6 +203,10 @@ return [
     'notification_new_order' => 'New borrow order from :name (order #:id).',
     'notification_order_status' => 'Your order #:id status changed to: :status.',
     'notification_return_reminder' => 'Reminder: :days day(s) left to return the book ":title".',
+    'notification_new_order_title' => 'New Borrow Request',
+    'notification_order_status_title' => 'Order Status Updated',
+    'notification_return_reminder_title' => 'Book Return Reminder',
+    
 
     /*
     |--------------------------------------------------------------------------
@@ -215,4 +219,15 @@ return [
     'borrow_count' => 'Times Borrowed',
     'total_value' => 'Total Value',
     'total_revenue' => 'Total Paid Revenue',
+
+
+    // OTP & Verification
+    'otp_sent' => 'Verification code has been sent to your email.',
+    'otp_invalid' => 'The verification code is invalid.',
+    'otp_expired' => 'The verification code has expired, please try again.',
+    'registration_data_incomplete' => 'Registration data is incomplete, please register again.',
+    'email_required' => 'Please enter your email address.',
+    'email_invalid' => 'The email address format is invalid.',
+    'code_required' => 'Please enter the verification code.',
+    'code_size' => 'The verification code must be 6 digits.',
 ];

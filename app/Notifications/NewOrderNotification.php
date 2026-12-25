@@ -3,60 +3,49 @@
 namespace App\Notifications;
 
 use App\Models\Order;
+use App\Services\FirebaseNotificationService;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class NewOrderNotification extends Notification
 {
     use Queueable;
 
-    /**
-     * Create a new notification instance.
-     */
     public function __construct(public Order $order)
     {
-
     }
 
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @return array<int, string>
-     */
     public function via(object $notifiable): array
     {
         return ['database'];
     }
 
-    /**
-     * Get the mail representation of the notification.
-     */
-    // public function toMail(object $notifiable): MailMessage
-    // {
-    //     return (new MailMessage)
-    //         ->line('The introduction to the notification.')
-    //         ->action('Notification Action', url('/'))
-    //         ->line('Thank you for using our application!');
-    // }
+   public function toArray(object $notifiable): array
+{
+    $locale = $notifiable->local ?? 'en'; // يأخذ لغة الأدمن المستلم للإشعار
 
-    /**
-     * Get the array representation of the notification.
-     *
-     * @return array<string, mixed>
-     */
-    public function toArray(object $notifiable): array
-    {
-        return [
-            'type' => 'new_order',
-            'order_id' => $this->order->id,
-            'customer_name' => $this->order->user->name,
-            'total_price' => $this->order->total_price,
-            'message' => __('app.notification_new_order', [
-                'name' => $this->order->user->name,
-                'id' => $this->order->id,
-            ]),
-        ];
-    }
+    $title = __('app.notification_new_order_title', [], $locale);
+    $message = __('app.notification_new_order', [
+        'name' => $this->order->user->name,
+        'id' => $this->order->id,
+    ], $locale);
+
+    $data = [
+        'type' => 'new_order',
+        'title' => $title,
+        'order_id' => $this->order->id,
+        'customer_name' => $this->order->user->name,
+        'total_price' => $this->order->total_price,
+        'message' => $message,
+    ];
+
+    app(FirebaseNotificationService::class)->sendToToken(
+        $notifiable->fcm_token,
+        $title,
+        $message,
+        $data
+    );
+
+    return $data;
+}
 }

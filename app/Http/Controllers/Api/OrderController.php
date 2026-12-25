@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreOrderRequest;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
+use App\Models\User;
+use App\Notifications\NewOrderNotification;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
 
@@ -31,10 +33,16 @@ class OrderController extends Controller
     {
         $order = $orderService->createOrder($request->user(),$request->validated());
 
+        $admins = User::where('role', 'admin')->get();
+        foreach ($admins as $admin) {
+        $admin->notify(new NewOrderNotification($order));
+        }
+
          return response()->json([
             'message' => __('app.order_created'),
             'data' => new OrderResource($order->load('items')),
         ], 201);
+
 
     }
 
@@ -45,6 +53,5 @@ class OrderController extends Controller
 
         return new OrderResource($order->load('items'));
     }
-
-    
 }
+
