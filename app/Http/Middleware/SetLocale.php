@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 class SetLocale
 {
 
-public const AVAILABLE_LOCALES = ['ar', 'en'];
+    public const AVAILABLE_LOCALES = ['ar', 'en'];
     /**
      * Handle an incoming request.
      *
@@ -17,8 +17,11 @@ public const AVAILABLE_LOCALES = ['ar', 'en'];
      */
     public function handle(Request $request, Closure $next): Response
     {
-         $locale = substr((string) $request->header('Accept-Language'), 0, 2)
-            ?: $request->user()?->locale;
+        if ($request->is('api/*')) {
+            $locale = substr((string) $request->header('Accept-Language'), 0, 2) ?: $request->user()?->locale;
+        } else {
+            $locale = $request->session()->get('locale')?? $request->user()?->locale;
+        }
 
         if (! in_array($locale, self::AVAILABLE_LOCALES)) {
             $locale = config('app.locale');

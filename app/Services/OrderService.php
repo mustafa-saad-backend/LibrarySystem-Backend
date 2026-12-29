@@ -51,24 +51,39 @@ class OrderService
             return $order;
         });
 
-        $admin = User::where('role',User::ROLE_ADMIN)->get();
-        Notification::send($admin,new NewOrderNotification($order));
+        $staff = User::query()
+            ->where('is_active', true)
+            ->where(function ($query) {
+                $query->where(function ($ownerQuery) {
+                    $ownerQuery->where('role', User::ROLE_ADMIN)
+                        ->where('admin_slot', 1);
+                })->orWhere(function ($employeeQuery) {
+                    $employeeQuery->where('role', User::ROLE_EMPLOYEE)
+                        ->whereHas('employeePermissions', function ($permissions) {
+                            $permissions->where('can_manage_orders', true);
+                        });
+                });
+            })
+            ->get();
 
-        return $order ;
+        Notification::send($staff, new NewOrderNotification($order));
+
+        return $order;
     }
 
-    public function markAsSent(Order $order) : void{
+    public function markAsSent(Order $order): void
+    {
         DB::transaction(function () use ($order) {
             $items = $order->items()->with('book')->lockForUpdate()->get();
 
-            foreach($items as $item){
-                if(! $item->book || $item->book->quantity < 1 ){
-                    throw new BookNotAvailableException($item ->book_title);
+            foreach ($items as $item) {
+                if (! $item->book || $item->book->quantity < 1) {
+                    throw new BookNotAvailableException($item->book_title);
                 }
             }
 
-            foreach($items as $item){
-                $item->book->decrement('quantity') ;
+            foreach ($items as $item) {
+                $item->book->decrement('quantity');
             }
 
             $order->update(['status' => Order::STATUS_SENT]);

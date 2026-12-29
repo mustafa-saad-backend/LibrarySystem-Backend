@@ -53,10 +53,6 @@ class NewOrderNotification extends Notification
             'order_id' => $this->order->id,
             'customer_name' => $this->order->user->name,
             'total_price' => $this->order->total_price,
-            'message' => __('app.notification_new_order', [
-                'name' => $this->order->user->name,
-                'id' => $this->order->id,
-            ]),
         ];
     }
 }

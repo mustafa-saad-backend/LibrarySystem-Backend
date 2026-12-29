@@ -22,13 +22,6 @@ class CategoryController extends Controller
             'message' => __('app.all_categories'),
             'category' => CategoryResource::collection($categories)
         ], 201);
-
-
-        // $categories = Category::all();
-        //      return response()->json([
-        //         'message' => __('app.all_categories'),
-        //         'category'=>CategoryResource::collection($categories)
-        //     ], 201);
     }
 
 

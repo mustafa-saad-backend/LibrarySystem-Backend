@@ -3,25 +3,24 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\RegisterRequest;
-use App\Http\Requests\Api\UpdateProfileRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index(Request $request)
     {
         $users = User::query()
+            ->where('role', User::ROLE_CUSTOMER)
             ->withCount('orders')
-            ->when($request->query('search'), function ($q, $term) {
-                $q->where('name', 'like', "%{$term}%")
-                    ->orWhere('email', 'like', "%{$term}%")
-                    ->orWhere('phone', 'like', "%{$term}%");
+            ->when($request->query('search'), function ($query, $term) {
+                $query->where(function ($searchQuery) use ($term) {
+                    $searchQuery->where('name', 'like', "%{$term}%")
+                        ->orWhere('email', 'like', "%{$term}%")
+                        ->orWhere('phone', 'like', "%{$term}%");
+                });
             })
             ->latest()
             ->paginate(10)
@@ -30,55 +29,27 @@ class UserController extends Controller
             'message' => __('app.users'),
             'data' => UserResource::collection($users)
         ], 200);
-
-
-        //     $user=User::all();
-        //      return response()->json([
-        //         'message' => __('app.users'),
-        //         'user'=>UserResource::collection($user)
-        //     ], 201);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    // public function store(RegisterRequest $request)
-    // {
-    //     $user = User::create($request->validated());
-    //     return response()->json([
-    //         'message' => __('app.registered_successfully'),
-    //         'user' => new UserResource($user)
-    //     ], 201);
-    // }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(User $user)
     {
+        if (! $user->isCustomer()) {
+            return response()->json(['message' => __('app.not_found')], 404);
+        }
+
         return response()->json([
             'user' => new UserResource($user)
         ], 200);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    // public function update(UpdateProfileRequest $request, string $id)
-    // {
-    //     $user = User::findOrFail($id);
-    //     $user->update($request->validated());
-    //     return response()->json([
-    //         'message' => __('app.profile_updated'),
-    //         'Book' => new UserResource($user)
-    //     ], 201);
-    // }
+
 
     public function toggleActive(User $user)
     {
-        if ($user->isAdmin()) {
+        if (! $user->isCustomer()) {
             return response()->json([
-                'message' => __('app.cannot_toggle_admin')
+                'message' => __('app.cannot_manage_staff_from_users')
             ], 422);
         }
 
@@ -90,14 +61,12 @@ class UserController extends Controller
         ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+
     public function destroy(User $user)
     {
-        if ($user->isAdmin()) {
+        if (! $user->isCustomer()) {
             return response()->json([
-                'message' => __('app.cannot_delete_admin')
+                'message' => __('app.cannot_manage_staff_from_users')
             ], 422);
         }
 
@@ -113,12 +82,5 @@ class UserController extends Controller
         return response()->json([
             'message' => __('app.user_deleted')
         ]);
-
-        // $user = User::findOrFail($id);
-        // $user->delete();
-        // return response()->json([
-        //     'message' => __('app.user_deleted'),
-        //     'book' => new UserResource($user)
-        // ], 200);
     }
 }
