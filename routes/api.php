@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController as ApiOrderController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\LanguageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -22,9 +23,14 @@ Route::get('/user', function (Request $request) {
 
 
 Route::post('Register', [AuthController::class, 'Register']);
+Route::post('forgotPassword', [AuthController::class, 'forgotPassword']);
 Route::post('verify', [AuthController::class, 'verify']);
 
 Route::post('Login', [AuthController::class, 'Login'])->middleware('throttle:5,1');
+
+
+Route::post('resetPassword', [AuthController::class, 'resetPassword']);
+
 
 
   Route::middleware('auth:sanctum')->group(function () {
@@ -43,11 +49,14 @@ Route::post('Login', [AuthController::class, 'Login'])->middleware('throttle:5,1
         Route::apiResource('books', ApiBookController::class);
         Route::post('profile/{user}/update',[ ProfileController::class,'update']);
         Route::get('profile/{user}',[ ProfileController::class,'show']);
+        Route::get('UserOrderCount',[ ProfileController::class,'index']);
+
 
         Route::post('save-fcm-token', [AuthController::class, 'saveFcmToken']);
 
         Route::post('language', [LanguageController::class, 'updateApiLocale']);
 
+        Route::get('report', [ReportController::class, 'activityReport']);
 
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {

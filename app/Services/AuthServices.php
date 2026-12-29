@@ -46,37 +46,44 @@ class AuthServices
         ];
     }
 
-    public function verifyOtp(string $email, string $inputCode): array
-    {
-        $otpRecord = OtpCode::where('email', $email)
-                            ->where('code', $inputCode)
-                            ->first();
+   public function verifyOtp(string $email, string $inputCode): array
+{
+    $otpRecord = OtpCode::where('email', $email)
+                        ->where('code', $inputCode)
+                        ->first();
 
-        if (!$otpRecord) {
-            throw new Exception(__('app.otp_invalid'), 400);
-        }
+    if (!$otpRecord) {
+        throw new Exception(__('app.otp_invalid'), 400);
+    }
 
-        if (Carbon::now()->isAfter($otpRecord->expires_at)) {
-            $otpRecord->delete();
-            throw new Exception(__('app.otp_expired'), 400);
-        }
+    if (Carbon::now()->isAfter($otpRecord->expires_at)) {
+        $otpRecord->delete();
+        throw new Exception(__('app.otp_expired'), 400);
+    }
 
-        $userData = $otpRecord->payload;
+    $userData = $otpRecord->payload;
 
-        if (!$userData) {
-            throw new Exception(__('app.registration_data_incomplete'), 400);
-        }
-
-        $userData['email_verified_at'] = Carbon::now();
-        $user = User::create($userData);
-
+    // الحالة الأولى: نسيت كلمة المرور (لا يوجد payload لإنشاء مستخدم)
+    if (is_null($userData)) {
         $otpRecord->delete();
 
-        $token = $user->createToken('auth_Token')->plainTextToken;
-
         return [
-            'user'  => $user,
-            'token' => $token,
+            'type' => 'password_reset',
         ];
     }
+
+    // الحالة الثانية: تسجيل حساب جديد (يوجد payload)
+    $userData['email_verified_at'] = Carbon::now();
+    $user = User::create($userData);
+
+    $otpRecord->delete();
+
+    $token = $user->createToken('auth_Token')->plainTextToken;
+
+    return [
+        'type'  => 'register',
+        'user'  => $user,
+        'token' => $token,
+    ];
+}
 }

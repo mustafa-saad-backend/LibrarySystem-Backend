@@ -34,6 +34,7 @@ return [
     'account_disabled' => 'This account is disabled, please contact the library.',
     'profile_updated' => 'Profile updated successfully.',
     'language_updated' => 'Language updated successfully',
+    'password_reset_successfully' => 'Password reset successfully, you can now log in',
 
     /*
     |--------------------------------------------------------------------------
@@ -220,6 +221,8 @@ return [
     'borrow_count' => 'Times Borrowed',
     'total_value' => 'Total Value',
     'total_revenue' => 'Total Paid Revenue',
+    'report_retrieved' => 'Activity report retrieved successfully',
+    'unknown_author' => 'Unknown Author',
 
 
     // OTP & Verification
@@ -231,4 +234,5 @@ return [
     'email_invalid' => 'The email address format is invalid.',
     'code_required' => 'Please enter the verification code.',
     'code_size' => 'The verification code must be 6 digits.',
+    'otp_verified_successfully' => 'OTP verified successfully, you can now reset your password',
 ];

@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\LoginRequest;
 use App\Http\Requests\Api\RegisterRequest;
 use App\Http\Requests\Api\VerifyOtpRequest;
+use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Resources\UserResource;
+use App\Models\User;
 use App\Services\AuthServices;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -73,7 +75,7 @@ class AuthController extends Controller
     }
 
 
-    
+
     public function saveFcmToken(Request $request)
 {
     $request->validate(['fcm_token' => 'required|string']);
@@ -83,6 +85,22 @@ class AuthController extends Controller
 
 
 
+    public function forgotPassword(Request $request, AuthServices $authService)
+    {
+        $request->validate([
+            'email' => ['required', 'email', 'exists:users,email'],
+        ]);
+
+        // استدعاء نفس دالة sendOtp الموجودة عندك مباشرة!
+        $authService->sendOtp($request->email);
+
+        return response()->json([
+            'status'  => true,
+            'message' => __('app.otp_sent'),
+            'email'   => $request->email,
+        ], 200);
+    }
+
     public function verify(VerifyOtpRequest $request, AuthServices $authService)
     {
         try {
@@ -91,6 +109,15 @@ class AuthController extends Controller
                 $request->code
             );
 
+            // إذا كان التحقق لنسيت كلمة المرور (بدون توكن)
+            if ($data['type'] === 'password_reset') {
+                return response()->json([
+                    'status'  => true,
+                    'message' => __('app.otp_verified_successfully'),
+                ], 200);
+            }
+
+            // إذا كان التحقق لتسجيل حساب جديد
             return response()->json([
                 'status'  => true,
                 'message' => __('app.registered_successfully'),
@@ -105,4 +132,16 @@ class AuthController extends Controller
             ], $e->getCode() ?: 400);
         }
     }
+    public function resetPassword(ResetPasswordRequest $request)
+{
+    $user = User::where('email', $request->email)->firstOrFail();
+
+    $user->update([
+        'password' => $request->password,
+    ]);
+
+    return response()->json([
+        'message' => __('app.password_reset_successfully'),
+    ], 200);
+}
 }
