@@ -1,9 +1,13 @@
 <?php
 
 use App\Exceptions\BookNotAvailableException;
+use App\Http\Middleware\EnsureEmployeePermission;
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\EnsureUserIsCustomer;
+use App\Http\Middleware\EnsureUserIsStaff;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Application;
@@ -22,7 +26,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'admin' => EnsureUserIsAdmin::class
+            'admin' => EnsureUserIsAdmin::class,
+            'staff' => EnsureUserIsStaff::class,
+            'staff.permission' => EnsureEmployeePermission::class,
+            'customer' => EnsureUserIsCustomer::class,
         ]);
 
         $middleware->appendToGroup('web', [SetLocale::class]);
@@ -32,60 +39,50 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn() => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+
         $exceptions->render(function (ValidationException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([
-                    'message' => $e->getMessage(),
+                    'message' => __('app.validation_failed'),
                     'errors' => $e->errors(),
                 ], 422);
             }
         });
 
+
         $exceptions->render(function (BookNotAvailableException $e, Request $request) {
             if ($request->is('api/*')) {
-                return response()->json([
-                    'message' => $e->getMessage(),
-                ], 422);
+                return response()->json(['message' => $e->getMessage()], 422);
             }
         });
 
         $exceptions->render(function (ModelNotFoundException $e, Request $request) {
             if ($request->is('api/*')) {
-                return response()->json([
-                    'message' => __('app.not_found')
-                ], 404);
+                return response()->json(['message' => __('app.not_found')], 404);
             }
         });
 
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             if ($request->is('api/*')) {
-                return response()->json([
-                    'message' => __('app.not_found')
-                ], 404);
+                return response()->json(['message' => __('app.not_found')], 404);
+            }
+        });
+
+        $exceptions->render(function (AuthenticationException $e, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json(['message' => __('app.unauthenticated')], 401);
             }
         });
 
         $exceptions->render(function (AuthorizationException $e, Request $request) {
             if ($request->is('api/*')) {
-                return response()->json([
-                    'message' => __('app.unauthenticated')
-                ], 401);
-            }
-        });
-
-        $exceptions->render(function (AuthorizationException $e, Request $request) {
-            if ($request->is('api/*')) {
-                return response()->json([
-                    'message' => __('app.forbidden')
-                ], 403);
+                return response()->json(['message' => __('app.forbidden')], 403);
             }
         });
 
         $exceptions->render(function (TooManyRequestsHttpException $e, Request $request) {
             if ($request->is('api/*')) {
-                return response()->json([
-                    'message' => __('app.too_many_requests')
-                ], 429);
+                return response()->json(['message' => __('app.too_many_requests')], 429);
             }
         });
     })->create();

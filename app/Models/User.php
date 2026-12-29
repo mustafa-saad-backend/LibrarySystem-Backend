@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -14,17 +13,12 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-     use HasFactory, Notifiable,HasApiTokens;
-
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    use HasFactory, Notifiable, HasApiTokens;
 
     public const ROLE_ADMIN = 'admin';
-    public const ROLE_CUSTOMER = 'customer' ;
+    public const ROLE_EMPLOYEE = 'employee';
+    public const ROLE_CUSTOMER = 'customer';
+
     protected $fillable = [
         'name',
         'phone',
@@ -35,48 +29,106 @@ class User extends Authenticatable
         'is_active',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
+        'admin_slot',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'admin_slot' => 'integer',
         ];
     }
 
-    public function isAdmin() : bool {
-        return $this->role === self::ROLE_ADMIN;
+    protected static function booted(): void
+    {
+        static::saving(function (User $user): void {
+            $user->admin_slot = $user->role === self::ROLE_ADMIN ? 1 : null;
+        });
     }
 
-    public function isCustomer() : bool {
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN && (int) $this->admin_slot === 1;
+    }
+
+    public function isEmployee(): bool
+    {
+        return $this->role === self::ROLE_EMPLOYEE;
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->isAdmin() || $this->isEmployee();
+    }
+
+    public function isCustomer(): bool
+    {
         return $this->role === self::ROLE_CUSTOMER;
     }
 
-    public function orders() : HasMany{
+
+    public function hasPermission(string $permission): bool
+    {
+        if (! $this->is_active || ! $this->isStaff()) {
+            return false;
+        }
+
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        $column = EmployeePermission::AVAILABLE[$permission] ?? null;
+
+        if (! $column) {
+            return false;
+        }
+
+        return (bool) ($this->employeePermissions?->{$column} ?? false);
+    }
+
+    /** @return array<int, string> */
+    public function permissionKeys(): array
+    {
+        if (! $this->isEmployee()) {
+            return [];
+        }
+
+        $permissions = $this->employeePermissions;
+        $keys = [];
+
+        foreach (EmployeePermission::AVAILABLE as $key => $column) {
+            if ($permissions?->{$column}) {
+                $keys[] = $key;
+            }
+        }
+
+        return $keys;
+    }
+
+    public function employeePermissions(): HasOne
+    {
+        return $this->hasOne(EmployeePermission::class);
+    }
+
+    public function orders(): HasMany
+    {
         return $this->hasMany(Order::class);
     }
 
-    public function favorites() : HasMany{
+    public function favorites(): HasMany
+    {
         return $this->hasMany(Favorite::class);
     }
 
-    public function favoriteBooks() : BelongsToMany{
-        return $this->belongsToMany(Book::class,'favorites')->withTimestamps();
-    }
 
+public function aiConversations(): HasMany
+{
+    return $this->hasMany(AIConversation::class);
+}
 
 }

@@ -27,12 +27,6 @@ class BookController extends Controller
             'message' => __('app.books'),
             'data' => BookResource::collection($books)
         ], 200);
-
-        // $book=Book::all();
-        //  return response()->json([
-        //     'message' => __('app.books'),
-        //     'book'=>BookResource::collection($book)
-        // ], 201);
     }
 
 
@@ -50,35 +44,12 @@ class BookController extends Controller
             'message' => __('app.book_created'),
             'data' => new BookResource($book->fresh()->load(('category')))
         ], 201);
-
-
-        // $book = Book::create($request->validated());
-        // return response()->json([
-        //     'message' => __('app.book_created'),
-        //     'book' => new BookResource($book)
-        // ], 201);
     }
 
 
     public function show(Book $book)
     {
         return new BookResource($book->load('category'));
-
-        // $book = Book::findOrFail($id);
-
-
-        // if (!$book->quantity > 0) {
-        //     return response()->json([
-        //         'message' => __('app.not_available'),
-        //         'book' => new BookResource($book)
-        //     ], 404);
-        // }
-
-
-        // return response()->json([
-        //     'message' => __('app.available'),
-        //     'book' => new BookResource($book)
-        // ], 200);
     }
 
 
@@ -100,15 +71,6 @@ class BookController extends Controller
             'message' => __('app.book_updated'),
             'data' => new BookResource($book)
         ], 201);
-
-
-        // $book = Book::findOrFail($id);
-
-        // $book->update($request->validated());
-        // return response()->json([
-        //     'message' => __('app.book_updated'),
-        //     'Book' => new BookResource($book)
-        // ], 201);
     }
 
 

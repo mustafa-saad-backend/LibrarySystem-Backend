@@ -41,16 +41,17 @@ class AuthController extends Controller
 
         if (!Auth::attempt($credentials)) {
             return response()->json([
-                'message' => __('auth.failed') // Invalid credentials
+                'message' => __('auth.failed')
             ], 401);
         }
 
         $user = Auth::user();
 
-        if(!$user->is_active){
+
+        if (!$user->is_active) {
             return response()->json([
                 'message' => __('app.account_disabled')
-                ], 403);
+            ], 403);
         }
 
         /** @var \App\Models\User $user */
