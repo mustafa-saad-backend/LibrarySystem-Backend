@@ -53,5 +53,21 @@ class OrderController extends Controller
 
         return new OrderResource($order->load('items'));
     }
+<<<<<<< HEAD
+=======
+
+
+    public function markReceived(Order $order){
+        $this->authorize('markReceived',$order);
+
+        $order->update(['status' => Order::STATUS_RECEIVED]);
+
+        return response()->json([
+            'message' => __('app.order_status_updated'),
+            'data' => new OrderResource($order)
+        ]);
+    }
+
+>>>>>>> main
 }
 

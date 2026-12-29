@@ -49,6 +49,12 @@ class UserFactory extends Factory
     }
 
     
+
+    public function employee(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_EMPLOYEE]);
+    }
+
     public function inactive(): static
     {
         return $this->state(fn () => ['is_active' => false]);

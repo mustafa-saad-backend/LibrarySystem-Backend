@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateCategoryRequest extends FormRequest
 {
@@ -23,8 +24,8 @@ class UpdateCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-              'name_ar' => ['sometimes', 'string', 'max:100','unique:categories,name_ar'],
-            'name_en' => ['sometimes', 'string', 'max:100','unique:categories,name_en'],
+              'name_ar' => ['sometimes', 'string', 'max:100',Rule::unique('categories','name_ar')->ignore($this->route('category'))],
+            'name_en' => ['sometimes', 'string', 'max:100',Rule::unique('categories','name_en')->ignore($this->route('category'))],
             'description' => ['nullable', 'string']
         ];
     }

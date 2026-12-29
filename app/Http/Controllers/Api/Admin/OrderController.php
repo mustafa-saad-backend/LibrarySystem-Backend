@@ -43,9 +43,7 @@ class OrderController extends Controller
     public function updateStatus(
         UpdateOrderStatusRequest $request,
         Order $order,
-        OrderService $orderService,
-
-    ) {
+        OrderService $orderService) {
         $newStatus = $request->input('status');
 
         if($newStatus === Order::STATUS_SENT){

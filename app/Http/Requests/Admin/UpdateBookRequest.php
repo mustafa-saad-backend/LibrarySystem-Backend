@@ -6,6 +6,9 @@ use App\Models\Book;
 use App\Models\Category;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+use function Laravel\Prompts\title;
 
 class UpdateBookRequest extends FormRequest
 {
@@ -26,12 +29,12 @@ class UpdateBookRequest extends FormRequest
     {
         return [
             'category_id' => ['sometimes', 'exists:categories,id'],
-            'title' => ['sometimes','unique:books,title', 'string', 'max:100'],
+            'title' => ['sometimes','string','max:100',Rule::unique('books','title')->ignore($this->route('book'))],
             'author' => ['sometimes', 'string', 'max:100'],
             'description' => ['nullable', 'string'],
             'price'=>['sometimes','numeric','min:0'],
-            'quantity'=>['sometimes','Integer','min:0'],
-            'image' => ['nullable', 'iamge', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'quantity'=>['sometimes','integer','min:0'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }

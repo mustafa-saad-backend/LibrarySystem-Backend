@@ -3,25 +3,24 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\RegisterRequest;
-use App\Http\Requests\Api\UpdateProfileRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index(Request $request)
     {
         $users = User::query()
+            ->where('role', User::ROLE_CUSTOMER)
             ->withCount('orders')
-            ->when($request->query('search'), function ($q, $term) {
-                $q->where('name', 'like', "%{$term}%")
-                    ->orWhere('email', 'like', "%{$term}%")
-                    ->orWhere('phone', 'like', "%{$term}%");
+            ->when($request->query('search'), function ($query, $term) {
+                $query->where(function ($searchQuery) use ($term) {
+                    $searchQuery->where('name', 'like', "%{$term}%")
+                        ->orWhere('email', 'like', "%{$term}%")
+                        ->orWhere('phone', 'like', "%{$term}%");
+                });
             })
             ->latest()
             ->paginate(10)
@@ -35,11 +34,12 @@ class UserController extends Controller
 
 
 
-    /**
-     * Display the specified resource.
-     */
     public function show(User $user)
     {
+        if (! $user->isCustomer()) {
+            return response()->json(['message' => __('app.not_found')], 404);
+        }
+
         return response()->json([
             'user' => new UserResource($user)
         ], 200);
@@ -49,9 +49,9 @@ class UserController extends Controller
 
     public function toggleActive(User $user)
     {
-        if ($user->isAdmin()) {
+        if (! $user->isCustomer()) {
             return response()->json([
-                'message' => __('app.cannot_toggle_admin')
+                'message' => __('app.cannot_manage_staff_from_users')
             ], 422);
         }
 
@@ -63,14 +63,12 @@ class UserController extends Controller
         ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+
     public function destroy(User $user)
     {
-        if ($user->isAdmin()) {
+        if (! $user->isCustomer()) {
             return response()->json([
-                'message' => __('app.cannot_delete_admin')
+                'message' => __('app.cannot_manage_staff_from_users')
             ], 422);
         }
 

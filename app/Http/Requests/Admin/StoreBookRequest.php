@@ -26,7 +26,7 @@ class StoreBookRequest extends FormRequest
         return [
 
             'category_id' => ['required','integer','exists:categories,id'],
-            'title' => ['required', 'string', 'max:20'],
+            'title' => ['required', 'string', 'max:20','unique:books,title'],
             'author' => ['required', 'string', 'max:20'],
             'description' => ['nullable', 'string','max:2000'],
             'price'=>['required','numeric','min:0',''],

@@ -25,7 +25,9 @@ return [
     'login' => 'Login',
     'logout' => 'Logout',
     'login_title' => 'Login to the admin panel',
+    'login_tagline' => 'Library borrowing management — owner and staff dashboard',
     'phone' => 'Phone number',
+    'email' => 'Email address',
     'password' => 'Password',
     'remember_me' => 'Remember me',
     'registered_successfully' => 'Account created successfully.',
@@ -38,6 +40,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Phone verification (OTP)
+    |--------------------------------------------------------------------------
+    */
+    'registered_verify_phone' => 'Account created successfully. We sent a verification code to your phone number — enter it to activate your account.',
+    'account_not_verified' => 'Your account is not activated yet. Enter the verification code sent to your phone.',
+    'otp_verified' => 'Phone number verified successfully, welcome!',
+    'otp_invalid' => 'The verification code is incorrect.',
+    'otp_expired' => 'The verification code has expired, please request a new one.',
+    'otp_too_many_attempts' => 'Too many attempts, please request a new code.',
+    'otp_resent_if_exists' => 'If the number is registered and unverified, a new code has been sent to it.',
+    'otp_wait_before_resend' => 'Please wait :seconds seconds before requesting a new code.',
+
+    /*
+    |--------------------------------------------------------------------------
     | Sidebar
     |--------------------------------------------------------------------------
     */
@@ -46,6 +62,7 @@ return [
     'nav_books' => 'Books',
     'nav_orders' => 'Orders',
     'nav_users' => 'Users',
+    'nav_employees' => 'Employees',
     'nav_reports' => 'Reports',
     'nav_notifications' => 'Notifications',
 
@@ -58,6 +75,7 @@ return [
     'total_books' => 'Total Books',
     'total_categories' => 'Total Categories',
     'total_customers' => 'Total Customers',
+    'total_employees' => 'Total Employees',
     'total_orders' => 'Total Orders',
     'pending_orders' => 'Pending Orders',
     'unpaid_orders' => 'Unpaid Orders',
@@ -70,6 +88,12 @@ return [
     |--------------------------------------------------------------------------
     */
     'actions' => 'Actions',
+    'book_details' => 'Book details',
+    'category_details' => 'Category details',
+    'unread' => 'Unread',
+    'view_all' => 'View all',
+    'clear_filters' => 'Clear filters',
+    'welcome_back' => 'A quick look at your library.',
     'view' => 'View',
     'add' => 'Add',
     'edit' => 'Edit',
@@ -101,7 +125,6 @@ return [
     'category_created' => 'Category created successfully.',
     'category_updated' => 'Category updated successfully.',
     'category_deleted' => 'Category deleted successfully.',
-    'catergory_show'    => 'Category founded successfully',
     'category_has_books' => 'This category cannot be deleted because it has books.',
 
     /*
@@ -160,7 +183,18 @@ return [
     'order_status_updated' => 'Order status updated successfully.',
     'payment_status_updated' => 'Payment status updated successfully.',
     'invalid_status_transition' => 'Cannot move to this status from the current status.',
+    'validation_failed' => 'Unable to process the request. Please check the entered data.',
+    'books_required' => 'Please select at least one book.',
+    'books_array' => 'The submitted books data is invalid.',
 
+    'book_required' => 'Please select the book you want to borrow.',
+    'book_integer' => 'The book ID must be a valid number.',
+    'book_distinct' => 'You cannot select the same book more than once.',
+    'book_exists' => 'The selected book does not exist in the library.',
+
+    'return_date_required' => 'Please specify the book return date.',
+    'return_date_date' => 'The return date format is invalid.',
+    'return_date_after' => 'The return date must be after today.',
     /*
     |--------------------------------------------------------------------------
     | Users
@@ -170,6 +204,7 @@ return [
     'user_name' => 'Name',
     'role' => 'Role',
     'role_admin' => 'Library Owner',
+    'role_employee' => 'Employee',
     'role_customer' => 'Customer',
     'orders_count' => 'Orders Count',
     'active' => 'Active',
@@ -181,6 +216,29 @@ return [
     'cannot_delete_admin' => 'The library owner account cannot be deleted.',
     'cannot_toggle_admin' => 'The library owner account cannot be disabled.',
     'user_has_orders' => 'This user cannot be deleted because they have orders.',
+    'cannot_manage_staff_from_users' => 'Employees must be managed from the Employees page.',
+
+    /* Employees and permissions */
+    'employees' => 'Employees',
+    'add_employee' => 'Add Employee',
+    'edit_employee' => 'Edit Employee',
+    'employee_details' => 'Employee Details',
+    'employees_description' => 'Create employee accounts and choose which sections they can manage.',
+    'employee_permissions' => 'Employee Permissions',
+    'employee_permissions_hint' => 'Choose the sections this employee can access. The library owner automatically has every permission.',
+    'permission_books' => 'Manage Books',
+    'permission_categories' => 'Manage Categories',
+    'permission_orders' => 'Manage Orders',
+    'no_permissions' => 'No permissions assigned',
+    'no_employees' => 'There are no employees yet.',
+    'employee_created' => 'Employee account created successfully.',
+    'employee_updated' => 'Employee details and permissions updated.',
+    'employee_status_updated' => 'Employee status updated.',
+    'confirm_employee_status' => 'Are you sure you want to change this employee account status?',
+    'password_confirmation' => 'Confirm password',
+    'password_minimum_hint' => 'The password must contain at least 8 characters.',
+    'password_optional_hint' => 'Leave blank if you do not want to change the password.',
+    'employee_no_permissions_yet' => 'No permissions are assigned to your account yet. Please contact the library owner.',
 
     /*
     |--------------------------------------------------------------------------
