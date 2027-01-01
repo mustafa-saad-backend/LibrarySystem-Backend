@@ -4,7 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#173b32">
+    <script>
+        (() => {
+            let theme = 'light';
+            try { theme = localStorage.getItem('library-theme') || 'light'; } catch (_) {}
+            document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+        })();
+    </script>
+
+    <meta name="theme-color" content="#202629">
     <title>@yield('title', __('app.admin_panel')) — {{ __('app.app_name') }}</title>
 
     <script src="{{ asset('vendor/tailwind.js') }}"></script>
@@ -14,27 +22,27 @@
                 extend: {
                     colors: {
                         ink: {
-                            50: '#f7f6f0',
-                            100: '#efeee5',
-                            200: '#e1dfd3',
-                            300: '#cbc8b9',
-                            400: '#a6a28f',
-                            500: '#777968',
-                            600: '#5c695f',
-                            700: '#40564b',
-                            800: '#29483d',
-                            900: '#183b32',
-                            950: '#102720',
+                            50: '#f6f5f2',
+                            100: '#eeece7',
+                            200: '#e0ddd6',
+                            300: '#cbc7bf',
+                            400: '#a7a29a',
+                            500: '#6B7071',
+                            600: '#5e6365',
+                            700: '#474d50',
+                            800: '#30373a',
+                            900: '#202629',
+                            950: '#15191b',
                         },
                         brass: {
-                            50: '#faf7f0',
-                            100: '#f1e9d8',
-                            200: '#e4d4b5',
-                            300: '#d1b98e',
-                            400: '#bd9d6c',
-                            500: '#a98555',
-                            600: '#8e6d42',
-                            700: '#725535',
+                            50: '#faf6f1',
+                            100: '#f0e5d8',
+                            200: '#e5d0b7',
+                            300: '#d1ae85',
+                            400: '#c1976a',
+                            500: '#b58a5a',
+                            600: '#8E633A',
+                            700: '#76502E',
                         },
                         success: {
                             50: '#eef6ef',
@@ -73,9 +81,9 @@
                         '3xl': '26px',
                     },
                     boxShadow: {
-                        card: '0 2px 12px rgba(24, 59, 50, 0.045)',
-                        soft: '0 12px 34px rgba(24, 59, 50, 0.075)',
-                        pop: '0 18px 45px rgba(16, 39, 32, 0.18)',
+                        card: '0 2px 12px rgba(25, 29, 31, 0.045)',
+                        soft: '0 12px 34px rgba(25, 29, 31, 0.075)',
+                        pop: '0 18px 45px rgba(16, 19, 21, 0.20)',
                     },
                 },
             },
@@ -83,14 +91,17 @@
     </script>
 
     <link rel="stylesheet" href="{{ asset('fonts/ibm-plex.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-theme.css') }}">
     <style>
         :root {
             color-scheme: light;
-            --library-paper: #f5f3ec;
+            --library-paper: #f4f3f0;
             --library-surface: #fffefa;
-            --library-border: #e5e1d6;
-            --library-green: #173b32;
-            --library-gold: #c77e08;
+            --library-border: #e2ded8;
+            --library-text: #202629;
+            --library-muted: #6B7071;
+            --library-sidebar: #202427;
+            --library-accent: #b58a5a;
         }
 
         html {
@@ -102,14 +113,14 @@
             min-width: 320px;
             font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
             background: var(--library-paper);
-            color: #20372f;
+            color: var(--library-text);
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
         }
 
         ::selection {
-            background: #d9c49e;
-            color: #173b32;
+            background: #e5d0b7;
+            color: #202629;
         }
 
         ::-webkit-scrollbar {
@@ -122,13 +133,13 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #c8c4b7;
+            background: #c5c1ba;
             border: 2px solid var(--library-paper);
             border-radius: 999px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #a6a28f;
+            background: #a7a29a;
         }
 
         button,
@@ -144,7 +155,7 @@
         input:focus-visible,
         select:focus-visible,
         textarea:focus-visible {
-            outline: 3px solid rgba(169, 133, 85, .34);
+            outline: 3px solid rgba(181, 138, 90, .34);
             outline-offset: 2px;
         }
 
@@ -172,8 +183,8 @@
         main input:not([type="checkbox"]):not([type="radio"]):focus,
         main select:focus,
         main textarea:focus {
-            border-color: #8eaa9c;
-            box-shadow: 0 0 0 3px rgba(44, 91, 72, .09);
+            border-color: #b58a5a;
+            box-shadow: 0 0 0 3px rgba(181, 138, 90, .12);
             outline: none;
         }
 
@@ -194,7 +205,7 @@
             inset-inline-start: 0;
             width: 3px;
             border-radius: 999px;
-            background: var(--library-gold);
+            background: var(--library-accent);
             opacity: 0;
             transform: scaleY(.45);
             transition: opacity .18s ease, transform .18s ease;
@@ -218,7 +229,7 @@
     </style>
 </head>
 
-<body class="bg-[#E9E8E3] text-ink-900">
+<body class="bg-[#F4F3F0] text-ink-900">
 
     @php
         $currentUser = auth()->user();
@@ -294,7 +305,7 @@
     <div class="flex min-h-screen">
         {{-- القائمة الجانبية --}}
         <aside id="sidebar"
-            class="library-sidebar-pattern fixed inset-y-0 z-40 flex w-[278px] shrink-0 flex-col overflow-hidden bg-[#4d3701] text-white shadow-pop transition-transform duration-300 ease-out max-lg:-translate-x-full max-lg:rtl:translate-x-full lg:sticky lg:top-0 lg:h-screen">
+            class="library-sidebar-pattern fixed inset-y-0 z-40 flex w-[278px] shrink-0 flex-col overflow-hidden bg-[#202427] text-white shadow-pop transition-transform duration-300 ease-out max-lg:-translate-x-full max-lg:rtl:translate-x-full lg:sticky lg:top-0 lg:h-screen">
             <div class="pointer-events-none absolute -end-24 -top-24 h-64 w-64 rounded-full border border-white/[0.07]">
             </div>
             <div class="pointer-events-none absolute -end-10 -top-10 h-36 w-36 rounded-full border border-white/[0.06]">
@@ -302,17 +313,17 @@
 
             <div class="relative flex h-[88px] items-center gap-3 border-b border-white/10 px-6">
                 <div
-                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#d7c19a] text-[#173b32] shadow-lg shadow-black/10">
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#D1AE85] text-[#202629] shadow-lg shadow-black/10">
                     <x-icon name="book-open" class="h-6 w-6" />
                 </div>
                 <div class="min-w-0">
                     <p class="truncate text-[15px] font-bold tracking-tight text-white">{{ __('app.app_name') }}</p>
-                    <p class="mt-0.5 truncate text-[11px] font-medium text-[#c9c1ae]">{{ __('app.admin_panel') }}</p>
+                    <p class="mt-0.5 truncate text-[11px] font-medium text-[#AEB4B5]">{{ __('app.admin_panel') }}</p>
                 </div>
             </div>
 
             <div class="relative px-6 pb-2 pt-7">
-                <p class="text-[10px] font-semibold tracking-[.18em] text-[#b9b19f]">{{ __('app.admin_panel') }}</p>
+                <p class="text-[10px] font-semibold tracking-[.18em] text-[#92999B]">{{ __('app.admin_panel') }}</p>
             </div>
 
             <nav class="relative flex-1 space-y-1 overflow-y-auto px-3 pb-5">
@@ -321,12 +332,12 @@
                     <a href="{{ route($link['route']) }}" @class([
                         'library-nav-link group flex items-center gap-3 rounded-xl px-3.5 py-3 text-[13px] font-medium transition-all duration-200',
                         'is-active bg-white/[0.13] text-white shadow-inner shadow-white/[0.025]' => $active,
-                        'text-[#d2d8d2] hover:bg-white/[0.075] hover:text-white' => !$active,
+                        'text-[#CFD3D2] hover:bg-white/[0.075] hover:text-white' => !$active,
                     ])>
                         <span @class([
                             'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors',
-                            'bg-[#d7c19a] text-[#173b32]' => $active,
-                            'bg-white/[0.075] text-[#c3cabe] group-hover:bg-white/[0.12] group-hover:text-white' => !$active,
+                            'bg-[#D1AE85] text-[#202629]' => $active,
+                            'bg-white/[0.075] text-[#AEB4B5] group-hover:bg-white/[0.12] group-hover:text-white' => !$active,
                         ])>
                             <x-icon :name="$link['icon']" class="h-[17px] w-[17px]" />
                         </span>
@@ -337,7 +348,7 @@
                                 {{ $unreadNotificationsCount }}
                             </span>
                         @elseif ($active)
-                            <span class="h-1.5 w-1.5 rounded-full bg-[#d7c19a]"></span>
+                            <span class="h-1.5 w-1.5 rounded-full bg-[#D1AE85]"></span>
                         @endif
                     </a>
                 @endforeach
@@ -346,12 +357,12 @@
             <div class="relative border-t border-white/10 px-4 pb-5 pt-4">
                 <div class="mb-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3">
                     <div
-                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d7c19a]/50 bg-[#d7c19a]/15 text-sm font-bold text-[#ead9b8]">
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d7c19a]/50 bg-[#D1AE85]/15 text-sm font-bold text-[#E4C9A8]">
                         {{ mb_substr($currentUser->name ?? '؟', 0, 1) }}
                     </div>
                     <div class="min-w-0 flex-1">
                         <p class="truncate text-xs font-semibold text-white">{{ $currentUser->name }}</p>
-                        <p class="mt-0.5 truncate text-[10px] text-[#c0c7be]">
+                        <p class="mt-0.5 truncate text-[10px] text-[#AEB4B5]">
                             {{ $currentUser->isAdmin() ? __('app.role_admin') : __('app.role_employee') }}</p>
                     </div>
                 </div>
@@ -360,15 +371,15 @@
                     <a href="{{ route('language.switch', 'ar') }}"
                         @class([
                             'flex-1 rounded-lg px-2 py-2 text-center font-medium transition-colors',
-                            'bg-[#e8dfcc] text-[#173b32] shadow-sm' => app()->getLocale() === 'ar',
-                            'text-[#d1d6ce] hover:bg-white/10 hover:text-white' =>
+                            'bg-[#E5D0B7] text-[#202629] shadow-sm' => app()->getLocale() === 'ar',
+                            'text-[#CFD3D2] hover:bg-white/10 hover:text-white' =>
                                 app()->getLocale() !== 'ar',
                         ])>{{ __('app.arabic') }}</a>
                     <a href="{{ route('language.switch', 'en') }}"
                         @class([
                             'flex-1 rounded-lg px-2 py-2 text-center font-medium transition-colors',
-                            'bg-[#e8dfcc] text-[#173b32] shadow-sm' => app()->getLocale() === 'en',
-                            'text-[#d1d6ce] hover:bg-white/10 hover:text-white' =>
+                            'bg-[#E5D0B7] text-[#202629] shadow-sm' => app()->getLocale() === 'en',
+                            'text-[#CFD3D2] hover:bg-white/10 hover:text-white' =>
                                 app()->getLocale() !== 'en',
                         ])>{{ __('app.english') }}</a>
                 </div>
@@ -384,15 +395,15 @@
             </div>
         </aside>
 
-        <div id="sidebar-overlay" class="fixed inset-0 z-30 hidden bg-[#102720]/60 backdrop-blur-[2px] lg:hidden"
+        <div id="sidebar-overlay" class="fixed inset-0 z-30 hidden bg-[#15191b]/60 backdrop-blur-[2px] lg:hidden"
             onclick="toggleSidebar()"></div>
 
         {{-- مساحة العمل --}}
         <div class="flex min-w-0 flex-1 flex-col">
             <header
-                class="sticky top-0 z-20 flex h-[76px] items-center gap-3 border-b border-[#e5e1d6] bg-[#fffefa]/90 px-4 backdrop-blur-xl sm:px-6 lg:px-9">
+                class="sticky top-0 z-20 flex h-[76px] items-center gap-3 border-b border-[#E2DED8] bg-[#fffefa]/95 px-4 backdrop-blur-xl sm:px-6 lg:px-9">
                 <button type="button" onclick="toggleSidebar()"
-                    class="rounded-xl border border-[#e5e1d6] bg-white p-2.5 text-ink-700 shadow-card transition-colors hover:bg-ink-50 lg:hidden"
+                    class="rounded-xl border border-[#E2DED8] bg-white p-2.5 text-ink-700 shadow-card transition-colors hover:bg-ink-50 lg:hidden"
                     aria-label="{{ __('app.admin_panel') }}">
                     <x-icon name="menu" class="h-5 w-5" />
                 </button>
@@ -403,8 +414,16 @@
                     <p class="mt-0.5 truncate text-sm font-bold text-ink-900">@yield('title', __('app.admin_panel'))</p>
                 </div>
 
+                <button id="theme-toggle" type="button"
+                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e2ded8] bg-white text-ink-700 shadow-card transition-colors hover:border-brass-400 hover:text-ink-900"
+                    aria-label="{{ app()->getLocale() === 'ar' ? 'تبديل المظهر' : 'Toggle theme' }}"
+                    title="{{ app()->getLocale() === 'ar' ? 'تبديل المظهر' : 'Toggle theme' }}" aria-pressed="false">
+                    <span data-theme-icon="light"><x-icon name="moon" class="h-[18px] w-[18px]" /></span>
+                    <span data-theme-icon="dark" class="hidden"><x-icon name="sun" class="h-[18px] w-[18px]" /></span>
+                </button>
+
                 <a href="{{ route('admin.notifications.index') }}"
-                    class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#e5e1d6] bg-white text-ink-700 shadow-card transition-all hover:-translate-y-0.5 hover:border-[#c9b58e] hover:text-ink-900"
+                    class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2DED8] bg-white text-ink-700 shadow-card transition-all hover:-translate-y-0.5 hover:border-[#c9b58e] hover:text-ink-900"
                     title="{{ __('app.nav_notifications') }}" aria-label="{{ __('app.nav_notifications') }}">
                     <x-icon name="bell" class="h-[18px] w-[18px]" />
                     @if ($unreadNotificationsCount > 0)
@@ -412,9 +431,9 @@
                     @endif
                 </a>
 
-                <div class="hidden h-9 items-center gap-2.5 border-s border-[#e5e1d6] ps-4 sm:flex">
+                <div class="hidden h-9 items-center gap-2.5 border-s border-[#E2DED8] ps-4 sm:flex">
                     <div
-                        class="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9e1d1] text-xs font-bold text-ink-900">
+                        class="flex h-9 w-9 items-center justify-center rounded-full bg-[#E8E0D6] text-xs font-bold text-ink-900">
                         {{ mb_substr($currentUser->name ?? '؟', 0, 1) }}
                     </div>
                     <div class="max-w-[150px] min-w-0">
@@ -433,7 +452,7 @@
                 </div>
             </main>
 
-            <footer class="border-t border-[#e5e1d6] bg-[#fffefa]/70 px-6 py-4 text-center text-[11px] text-ink-500">
+            <footer class="border-t border-[#E2DED8] bg-[#fffefa]/70 px-6 py-4 text-center text-[11px] text-ink-500">
                 {{ __('app.app_name') }} <span class="mx-1 text-brass-500">·</span> {{ __('app.admin_panel') }}
             </footer>
         </div>
@@ -469,6 +488,53 @@
                 document.body.classList.remove('overflow-hidden');
             }
         });
+
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.getElementById('theme-toggle');
+            const syncThemeControl = () => {
+                const isDark = root.dataset.theme === 'dark';
+                const lightIcon = document.querySelector('[data-theme-icon="light"]');
+                const darkIcon = document.querySelector('[data-theme-icon="dark"]');
+                if (lightIcon) lightIcon.classList.toggle('hidden', isDark);
+                if (darkIcon) darkIcon.classList.toggle('hidden', !isDark);
+                if (toggle) toggle.setAttribute('aria-pressed', String(isDark));
+            };
+            syncThemeControl();
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                    root.dataset.theme = nextTheme;
+                    try { localStorage.setItem('library-theme', nextTheme); } catch (_) {}
+                    syncThemeControl();
+                });
+            }
+        })();
+
+        // Load the single decorative dashboard video only when its hero enters view.
+        (function () {
+            const video = document.querySelector('[data-background-video]');
+            if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const loadVideo = () => {
+                const source = video.querySelector('source[data-src]');
+                if (!source || source.src) return;
+                source.src = source.dataset.src;
+                video.load();
+                const playAttempt = video.play();
+                if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+            };
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries.some(entry => entry.isIntersecting)) {
+                        loadVideo();
+                        observer.disconnect();
+                    }
+                }, { rootMargin: '160px' });
+                observer.observe(video);
+            } else {
+                loadVideo();
+            }
+        })();
     </script>
 </body>
 

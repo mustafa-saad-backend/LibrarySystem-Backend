@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WelcomeController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\LanguageController;
 use Illuminate\Support\Facades\Route;
@@ -76,6 +77,7 @@ Route::middleware(['auth', 'staff'])->prefix('admin')->name('admin.')->group(fun
                 ->name('retry');
         });
 
+    Route::get('/welcome', [WelcomeController::class, 'index'])->name('welcome');
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 

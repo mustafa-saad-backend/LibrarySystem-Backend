@@ -3,12 +3,12 @@
 
 @php
     $iconTone = match ($icon) {
-        'book' => 'bg-[#e8eee8] text-[#315b49]',
-        'tag' => 'bg-[#f1eadc] text-[#8a6a3e]',
-        'users' => 'bg-[#ece9e3] text-[#62695d]',
-        'bag' => 'bg-[#e9eeec] text-[#365f55]',
-        'clock' => 'bg-[#f5eddf] text-[#9a743b]',
-        'credit-card' => 'bg-[#f4e9e5] text-[#9b5a4e]',
+        'book' => 'bg-ink-100 text-ink-700',
+        'tag' => 'bg-brass-100 text-brass-700',
+        'users' => 'bg-ink-100 text-ink-600',
+        'bag' => 'bg-ink-100 text-ink-700',
+        'clock' => 'bg-warning-50 text-warning-700',
+        'credit-card' => 'bg-danger-50 text-danger-700',
         default => 'bg-ink-100 text-ink-700',
     };
 @endphp

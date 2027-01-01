@@ -8,8 +8,8 @@
         .ai-markdown > * + * { margin-top: .65rem; }
         .ai-markdown p { margin: 0 0 .55rem; }
         .ai-markdown p:last-child { margin-bottom: 0; }
-        .ai-markdown strong { font-weight: 700; color: #3e321d; }
-        .ai-markdown h1, .ai-markdown h2, .ai-markdown h3 { margin: .85rem 0 .45rem; font-weight: 700; line-height: 1.5; color: #352b1c; }
+        .ai-markdown strong { font-weight: 700; color: #30373a; }
+        .ai-markdown h1, .ai-markdown h2, .ai-markdown h3 { margin: .85rem 0 .45rem; font-weight: 700; line-height: 1.5; color: #30373a; }
         .ai-markdown h1 { font-size: 1.05rem; }
         .ai-markdown h2 { font-size: .98rem; }
         .ai-markdown h3 { font-size: .92rem; }
@@ -17,15 +17,15 @@
         .ai-markdown ul { list-style: disc; }
         .ai-markdown ol { list-style: decimal; }
         .ai-markdown li { margin: .2rem 0; padding-inline-start: .15rem; }
-        .ai-markdown blockquote { margin: .7rem 0; border-inline-start: 3px solid #c9b58e; padding: .25rem .8rem; color: #625742; }
+        .ai-markdown blockquote { margin: .7rem 0; border-inline-start: 3px solid #b58a5a; padding: .25rem .8rem; color: #6B7071; }
         .ai-markdown table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .78rem; }
-        .ai-markdown th, .ai-markdown td { border: 1px solid #e7dfcf; padding: .45rem .6rem; text-align: start; white-space: nowrap; }
-        .ai-markdown th { background: #f6f1e7; font-weight: 700; color: #44371f; }
-        .ai-markdown code { border-radius: .3rem; background: #f3efe7; padding: .1rem .3rem; font-size: .88em; }
-        .ai-markdown pre { overflow-x: auto; border-radius: .65rem; background: #f5f2ec; padding: .8rem; direction: ltr; text-align: left; }
+        .ai-markdown th, .ai-markdown td { border: 1px solid #e2ded8; padding: .45rem .6rem; text-align: start; white-space: nowrap; }
+        .ai-markdown th { background: #f6f4f0; font-weight: 700; color: #30373a; }
+        .ai-markdown code { border-radius: .3rem; background: #eeece7; padding: .1rem .3rem; font-size: .88em; }
+        .ai-markdown pre { overflow-x: auto; border-radius: .65rem; background: #eeece7; padding: .8rem; direction: ltr; text-align: left; }
         .ai-markdown pre code { background: transparent; padding: 0; }
-        .ai-markdown a { color: #75551b; text-decoration: underline; text-underline-offset: 2px; }
-        .ai-markdown hr { margin: .9rem 0; border-color: #e7dfcf; }
+        .ai-markdown a { color: #8E633A; text-decoration: underline; text-underline-offset: 2px; }
+        .ai-markdown hr { margin: .9rem 0; border-color: #e2ded8; }
     </style>
 
     <div class="space-y-6">
@@ -294,7 +294,7 @@
                                     <input type="hidden" name="message" value="{{ __('app.ai_suggestion_inventory') }}">
 
                                     <button type="submit"
-                                        class="flex min-h-[76px] w-full items-center gap-3 rounded-xl border border-[#e5e1d6] bg-[#fffefa] p-4 text-start transition-all hover:-translate-y-0.5 hover:border-[#c9b58e] hover:shadow-card">
+                                        class="flex min-h-[76px] w-full items-center gap-3 rounded-xl border border-[#e5e1d6] bg-[#fffefa] p-4 text-start transition-all hover:-translate-y-0.5 hover:border-[#b58a5a] hover:shadow-card">
 
                                         <span
                                             class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f1e9d8] text-brass-700">
@@ -317,7 +317,7 @@
                                     <input type="hidden" name="message" value="{{ __('app.ai_suggestion_orders') }}">
 
                                     <button type="submit"
-                                        class="flex min-h-[76px] w-full items-center gap-3 rounded-xl border border-[#e5e1d6] bg-[#fffefa] p-4 text-start transition-all hover:-translate-y-0.5 hover:border-[#c9b58e] hover:shadow-card">
+                                        class="flex min-h-[76px] w-full items-center gap-3 rounded-xl border border-[#e5e1d6] bg-[#fffefa] p-4 text-start transition-all hover:-translate-y-0.5 hover:border-[#b58a5a] hover:shadow-card">
 
                                         <span
                                             class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f1e9d8] text-brass-700">
@@ -340,7 +340,7 @@
                                     <input type="hidden" name="message" value="{{ __('app.ai_suggestion_books') }}">
 
                                     <button type="submit"
-                                        class="flex min-h-[76px] w-full items-center gap-3 rounded-xl border border-[#e5e1d6] bg-[#fffefa] p-4 text-start transition-all hover:-translate-y-0.5 hover:border-[#c9b58e] hover:shadow-card">
+                                        class="flex min-h-[76px] w-full items-center gap-3 rounded-xl border border-[#e5e1d6] bg-[#fffefa] p-4 text-start transition-all hover:-translate-y-0.5 hover:border-[#b58a5a] hover:shadow-card">
 
                                         <span
                                             class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f1e9d8] text-brass-700">
@@ -440,7 +440,7 @@
                                     @csrf
 
                                     <button type="submit"
-                                        class="inline-flex items-center gap-2 rounded-lg border border-[#e5e1d6] bg-[#fffefa] px-3 py-2 text-xs font-semibold text-ink-700 transition hover:border-[#c9b58e] hover:bg-[#f7f6f0]">
+                                        class="inline-flex items-center gap-2 rounded-lg border border-[#e5e1d6] bg-[#fffefa] px-3 py-2 text-xs font-semibold text-ink-700 transition hover:border-[#b58a5a] hover:bg-[#f7f6f0]">
                                         <x-icon name="refresh" class="h-4 w-4" />
 
                                         {{ __('app.ai_retry') }}
@@ -467,7 +467,7 @@
                         @csrf
 
                         <div
-                            class="rounded-2xl border border-[#e5e1d6] bg-[#fffefa] p-3 shadow-card transition-colors focus-within:border-[#c9b58e]">
+                            class="rounded-2xl border border-[#e5e1d6] bg-[#fffefa] p-3 shadow-card transition-colors focus-within:border-[#b58a5a]">
 
                             <label for="ai-message" class="sr-only">
                                 {{ __('app.ai_input_placeholder') }}

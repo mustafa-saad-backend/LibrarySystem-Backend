@@ -9,9 +9,9 @@
         'lg' => 'rounded-xl px-5 py-3 text-sm',
     ];
     $variants = [
-        'primary' => 'border border-[#173b32] bg-[#4d3701] text-white shadow-sm hover:border-[#285849] hover:bg-[#285849] hover:shadow-md',
-        'secondary' => 'border border-[#e2ded2] bg-[#fffefa] text-ink-800 shadow-sm hover:border-[#c9b58e] hover:bg-[#faf8f2]',
-        'accent' => 'border border-[#d3bd96] bg-[#d9c49e] text-[#243d32] shadow-sm hover:border-[#c8ad7e] hover:bg-[#ceb486]',
+        'primary' => 'border border-[#202427] bg-[#30373A] text-white shadow-sm hover:border-[#4B5357] hover:bg-[#252B2E] hover:shadow-md',
+        'secondary' => 'border border-[#e2ded8] bg-[#fffefa] text-ink-800 shadow-sm hover:border-[#b58a5a] hover:bg-[#f7f5f1]',
+        'accent' => 'border border-[#a8794c] bg-[#b58a5a] text-[#202629] shadow-sm hover:border-[#987047] hover:bg-[#c1976a]',
         'danger' => 'border border-danger-600 bg-danger-600 text-white shadow-sm hover:border-danger-700 hover:bg-danger-700',
         'danger-outline' => 'border border-danger-100 bg-white text-danger-600 hover:border-danger-200 hover:bg-danger-50',
         'ghost' => 'border border-transparent text-ink-600 hover:bg-ink-100 hover:text-ink-900',
