@@ -44,7 +44,7 @@
         <div>
             @if ($book->image)
                 <div class="mb-3 flex items-center gap-3">
-                    <img src="{{ asset('storage/'.$book->image) }}" alt="" class="h-[4.5rem] w-14 rounded object-cover ring-1 ring-ink-200">
+                    <img src="{{ str_starts_with($book->image, 'http') ? $book->image : asset('storage/'.$book->image) }}" alt="{{ $book->title }}" class="h-[4.5rem] w-14 rounded object-cover ring-1 ring-ink-200">
                     <span class="text-xs text-ink-500">{{ __('app.current_image') }}</span>
                 </div>
             @endif

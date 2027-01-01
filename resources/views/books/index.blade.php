@@ -74,7 +74,7 @@
                     <tr class="transition-colors hover:bg-[#faf9f5]">
                         <td class="px-5 py-3">
                             @if ($book->image)
-                                <img src="{{ asset('storage/'.$book->image) }}" alt="" class="h-12 w-10 rounded object-cover ring-1 ring-ink-200">
+                                <img src="{{ str_starts_with($book->image, 'http') ? $book->image : asset('storage/'.$book->image) }}" alt="{{ $book->title }}" class="h-12 w-10 rounded object-cover ring-1 ring-ink-200">
                             @else
                                 <div class="flex h-12 w-10 items-center justify-center rounded bg-ink-100 text-ink-400 ring-1 ring-ink-200">
                                     <x-icon name="book" class="h-4 w-4" />

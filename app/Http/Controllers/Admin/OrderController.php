@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateOrderStatusRequest;
 use App\Http\Requests\Admin\UpdatePaymentStatusRequest;
 use App\Models\Order;
+use App\Notifications\OrderStatusChangedNotification;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -52,15 +53,14 @@ class OrderController extends Controller
                 $order->update(['status' => Order::STATUS_RECEIVED]);
             }
         } catch (BookNotAvailableException $e) {
-
             return back()->with('error', $e->getMessage());
         }
 
-
+        // إرسال إشعار للعميل (في قاعدة البيانات + Firebase Push) بالحالة المحدثة
+        $order->user->notify(new OrderStatusChangedNotification($order->fresh()));
 
         return back()->with('success', __('app.order_status_updated'));
     }
-
 
     public function updatePayment(UpdatePaymentStatusRequest $request, Order $order): RedirectResponse
     {

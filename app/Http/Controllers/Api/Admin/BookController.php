@@ -44,22 +44,16 @@ class BookController extends Controller
             'message' => __('app.book_created'),
             'data' => new BookResource($book->fresh()->load(('category')))
         ], 201);
-<<<<<<< HEAD
 
 
-=======
->>>>>>> main
     }
 
 
     public function show(Book $book)
     {
         return new BookResource($book->load('category'));
-<<<<<<< HEAD
 
 
-=======
->>>>>>> main
     }
 
 
@@ -81,12 +75,9 @@ class BookController extends Controller
             'message' => __('app.book_updated'),
             'data' => new BookResource($book)
         ], 201);
-<<<<<<< HEAD
 
 
-       
-=======
->>>>>>> main
+
     }
 
 

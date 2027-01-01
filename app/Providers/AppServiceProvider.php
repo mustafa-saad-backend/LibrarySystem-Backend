@@ -2,25 +2,26 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-
     public function register(): void {}
-
-
 
     public function boot(): void
     {
-        View::composer('layouts.app', function ($view) {
+        if (str_contains(config('app.url'), 'ngrok')) {
+            URL::forceScheme('https');
+        }
 
+        View::composer('layouts.app', function ($view) {
             /** @var \App\Models\User|null $user */
             $user = Auth::user();
 
-            $count = $user? $user->unreadNotifications()->count() : 0;
+            $count = $user ? $user->unreadNotifications()->count() : 0;
 
             $view->with('unreadNotificationsCount', $count);
         });

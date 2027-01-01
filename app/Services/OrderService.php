@@ -25,13 +25,18 @@ class OrderService
 
     public function createOrder(User $customer, array $data): Order
     {
-        $order = DB::transaction(function () use ($customer, $data) {
+               $order = DB::transaction(function () use ($customer, $data) {
             $bookId = collect($data['books'])->pluck('book_id');
             $books = Book::whereIn('id', $bookId)->get()->keyBy('id');
 
+            // تحديد ما إذا كان الدفع بالبطاقة (إما عبر payment_method أو محتوى payment_info)
+            $isCard = ($data['payment_method'] ?? null) === 'card'
+            || str_contains(mb_strtolower($data['payment_info'] ?? ''), 'بطاقة')
+            || str_contains(mb_strtolower($data['payment_info'] ?? ''), 'card');
+
             $order = $customer->orders()->create([
                 'status' => Order::STATUS_PENDING,
-                'payment_status' => Order::PAYMENT_UNPAID,
+                'payment_status' => $isCard ? Order::PAYMENT_PAID : Order::PAYMENT_UNPAID,
                 'location' => $data['location'],
                 'payment_info' => $data['payment_info'],
                 'total_price' => $this->calculateTotal($books),
@@ -50,6 +55,7 @@ class OrderService
 
             return $order;
         });
+
 
         $staff = User::query()
             ->where('is_active', true)

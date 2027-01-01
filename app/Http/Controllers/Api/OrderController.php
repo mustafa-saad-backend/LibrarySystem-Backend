@@ -33,11 +33,6 @@ class OrderController extends Controller
     {
         $order = $orderService->createOrder($request->user(),$request->validated());
 
-        $admins = User::where('role', 'admin')->get();
-        foreach ($admins as $admin) {
-        $admin->notify(new NewOrderNotification($order));
-        }
-
          return response()->json([
             'message' => __('app.order_created'),
             'data' => new OrderResource($order->load('items')),
@@ -53,8 +48,6 @@ class OrderController extends Controller
 
         return new OrderResource($order->load('items'));
     }
-<<<<<<< HEAD
-=======
 
 
     public function markReceived(Order $order){
@@ -68,6 +61,5 @@ class OrderController extends Controller
         ]);
     }
 
->>>>>>> main
 }
 

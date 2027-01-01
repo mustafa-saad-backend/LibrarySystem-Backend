@@ -16,10 +16,8 @@
     <form method="POST" action="{{ route('admin.books.store') }}" enctype="multipart/form-data" class="space-y-5">
         @csrf
 
-        <x-input name="title" :label="__('app.book_title')" :value="old('title')" required />
-
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <x-input name="author" :label="__('app.author')" :value="old('author')" required />
+            <x-input name="title" :label="__('app.book_title')" :value="old('title')" required />
 
             <x-select name="category_id" :label="__('app.category')" required>
                 <option value="">{{ __('app.category') }}...</option>
@@ -32,6 +30,11 @@
         </div>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <x-input name="author_ar" :label="__('app.author_ar')" :value="old('author_ar')" required />
+            <x-input name="author_en" :label="__('app.author_en')" :value="old('author_en')" dir="ltr" required />
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <x-input name="price" type="number" :label="__('app.price')" :value="old('price')"
                      step="0.01" min="0" required />
 
@@ -39,7 +42,10 @@
                      min="0" required />
         </div>
 
-        <x-textarea name="description" :label="__('app.description')" rows="3">{{ old('description') }}</x-textarea>
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <x-textarea name="description_ar" :label="__('app.description_ar')" rows="3">{{ old('description_ar') }}</x-textarea>
+            <x-textarea name="description_en" :label="__('app.description_en')" rows="3" dir="ltr">{{ old('description_en') }}</x-textarea>
+        </div>
 
         <x-input name="image" type="file" :label="__('app.image')" accept="image/*" />
 

@@ -293,4 +293,13 @@ return [
     'code_required' => 'Please enter the verification code.',
     'code_size' => 'The verification code must be 6 digits.',
     'otp_verified_successfully' => 'OTP verified successfully, you can now reset your password',
+
+
+
+
+    'author_ar' => 'Author Name (Arabic)',
+    'author_en' => 'Author Name (English)',
+    'description_ar' => 'Book Description (Arabic)',
+    'description_en' => 'Book Description (English)',
+
 ];

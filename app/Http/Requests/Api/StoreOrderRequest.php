@@ -3,8 +3,8 @@
 namespace App\Http\Requests\Api;
 
 use App\Models\Order;
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreOrderRequest extends FormRequest
 {
@@ -18,6 +18,8 @@ class StoreOrderRequest extends FormRequest
         return [
             'location' => ['required', 'string', 'max:255'],
 
+            'payment_method' => ['nullable', 'string', Rule::in(['cash', 'card'])],
+
             'payment_info' => ['required', 'string', 'max:255'],
 
             'books' => ['required', 'array', 'min:1', 'max:10'],
@@ -27,7 +29,6 @@ class StoreOrderRequest extends FormRequest
             'books.*.return_date' => ['required', 'date', 'after:today'],
         ];
     }
-
 
     public function messages(): array
     {
@@ -46,11 +47,11 @@ class StoreOrderRequest extends FormRequest
         ];
     }
 
-
     public function attributes(): array
     {
         return [
             'location' => 'موقع الاستلام',
+            'payment_method' => 'طريقة الدفع',
             'payment_info' => 'معلومات الدفع',
             'books' => 'الكتب',
             'books.*.book_id' => 'الكتاب',
