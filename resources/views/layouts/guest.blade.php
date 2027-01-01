@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (() => {
+            let theme = 'light';
+            try { theme = localStorage.getItem('library-theme') || 'light'; } catch (_) {}
+            document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+        })();
+    </script>
+
+    <meta name="theme-color" content="#202629">
     <title>@yield('title', __('app.login')) — {{ __('app.app_name') }}</title>
 
    
@@ -13,19 +22,19 @@
                 extend: {
                     colors: {
                         ink: {
-                            50: '#f7f6f0',
-                            100: '#efeee5',
-                            200: '#e1dfd3',
-                            300: '#cbc8b9',
-                            400: '#a6a28f',
-                            500: '#777968',
-                            600: '#5c695f',
-                            700: '#40564b',
-                            800: '#29483d',
-                            900: '#183b32',
-                            950: '#102720',
+                            50: '#f6f5f2',
+                            100: '#eeece7',
+                            200: '#e0ddd6',
+                            300: '#cbc7bf',
+                            400: '#a7a29a',
+                            500: '#6B7071',
+                            600: '#5e6365',
+                            700: '#474d50',
+                            800: '#30373a',
+                            900: '#202629',
+                            950: '#15191b',
                         },
-                        brass: { 50: '#faf7f0', 100: '#f1e9d8', 200: '#e4d4b5', 300: '#d1b98e', 400: '#bd9d6c', 500: '#a98555', 600: '#8e6d42', 700: '#725535' },
+                        brass: { 50: '#faf6f1', 100: '#f0e5d8', 200: '#e5d0b7', 300: '#d1ae85', 400: '#c1976a', 500: '#b58a5a', 600: '#8E633A', 700: '#76502E' },
                         success: { 50: '#eef6ef', 100: '#dcebdd', 500: '#4d8a5c', 600: '#397448', 700: '#2d603b' },
                         warning: { 50: '#fbf5e9', 100: '#f2e5c8', 500: '#b48635', 600: '#98702b', 700: '#795821' },
                         danger:  { 50: '#fbefed', 100: '#f4dcd8', 500: '#bc6257', 600: '#a64c42', 700: '#883c34' },
@@ -42,6 +51,7 @@
     </script>
 
     <link rel="stylesheet" href="{{ asset('fonts/ibm-plex.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-theme.css') }}">
 
     <style>
         body {
